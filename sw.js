@@ -1,10 +1,10 @@
 /* Service worker: zapisuje aplikację w telefonie, żeby otwierała się bez internetu.
    Przy każdej zmianie plików aplikacji podnieś numer w VERSION. */
-const VERSION = "kronika-1.0.0";
+const VERSION = "kronika-1.0.1";
 const FB = "https://www.gstatic.com/firebasejs/10.12.2/";
 const CORE = [
   "./", "./index.html", "./style.css", "./app.js", "./firebase-config.js", "./manifest.webmanifest",
-  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./icons/apple-touch-icon.png",
+  "./icon-192.png", "./icon-512.png", "./maskable-512.png", "./apple-touch-icon.png",
 ];
 const LIBS = [FB + "firebase-app.js", FB + "firebase-firestore.js", FB + "firebase-auth.js"];
 
