@@ -1,6 +1,6 @@
 /* Service worker: zapisuje aplikację w telefonie, żeby otwierała się bez internetu.
    Przy każdej zmianie plików aplikacji podnieś numer w VERSION. */
-const VERSION = "kronika-1.0.2";
+const VERSION = "kronika-1.0.3";
 const FB = "https://www.gstatic.com/firebasejs/10.12.2/";
 const CORE = [
   "./", "./index.html", "./style.css", "./app.js", "./firebase-config.js", "./manifest.webmanifest", "./postacie.json",
@@ -11,7 +11,7 @@ const LIBS = [FB + "firebase-app.js", FB + "firebase-firestore.js", FB + "fireba
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(VERSION);
-    await c.addAll(CORE);
+    await c.addAll(CORE.map(u => new Request(u, { cache: "reload" })));
     await Promise.all(LIBS.map(u => c.add(new Request(u, { mode: "cors" })).catch(() => {})));
     self.skipWaiting();
   })());
@@ -34,7 +34,8 @@ self.addEventListener("fetch", (e) => {
     e.respondWith((async () => {
       const c = await caches.open(VERSION);
       try {
-        const res = await fetch(req);
+        // no-cache: zawsze pytaj serwer o świeżą wersję (GitHub każe przeglądarce trzymać pliki 10 minut).
+        const res = await fetch(req.url, { cache: "no-cache", credentials: "same-origin" });
         if (res.ok) c.put(req, res.clone());
         return res;
       } catch {

@@ -2,7 +2,7 @@
 "use strict";
 
 /* ---------- Stałe ---------- */
-const APP_VERSION = "1.0.2";
+const APP_VERSION = "1.0.3";
 const SOULS = {
   boss:     { label: "Boss",             hint: "pokonany boss z duszą", bonus: false },
   greed:    { label: "Dusza Chciwości",  hint: "25¢",                   bonus: true },
