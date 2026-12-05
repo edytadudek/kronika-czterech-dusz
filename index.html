@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kronika Czterech Dusz</title>
+<meta name="description" content="Nasze partie w Four Souls: gracze, timer, dusze, historia i statystyki. Działa też bez internetu.">
+<meta name="theme-color" content="#16100d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kronika">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 3c11 0 19 8 19 19v27l-5-4-4.5 4.5L29 45l-5 4.5-5-4.5-4.5 4.5L10 45l-5 4V22C5 11 13 3 24 3z" fill="#c6e4ec" stroke="#2a1b13" stroke-width="3" stroke-linejoin="round"/><ellipse cx="17" cy="23" rx="3.4" ry="5" fill="#2a1b13"/><ellipse cx="31" cy="23" rx="3.4" ry="5" fill="#2a1b13"/><path d="M19 34q5 4 10 0" fill="none" stroke="#2a1b13" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div><h1>Kronika Czterech Dusz</h1><small><span>nasze partie w Four Souls</span><span id="status" class="status local" role="status">uruchamianie…</span></small></div>
+    </div>
+    <nav class="tabs" aria-label="Sekcje">
+      <a href="#stol">Stół</a>
+      <a href="#historia">Historia</a>
+      <a href="#statystyki">Statystyki</a>
+      <a href="#postacie">Postacie</a>
+      <a href="#gracze">Gracze</a>
+      <a href="#ustawienia" aria-label="Ustawienia">⚙</a>
+    </nav>
+  </header>
+  <div id="banner"></div>
+  <main id="view"><div class="loading">Schodzimy do piwnicy…</div></main>
+</div>
+<div id="modal-root"></div>
+<div id="toast-root" aria-live="polite"></div>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
