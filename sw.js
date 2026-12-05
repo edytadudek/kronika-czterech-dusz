@@ -1,6 +1,6 @@
 /* Service worker: zapisuje aplikację w telefonie, żeby otwierała się bez internetu.
    Przy każdej zmianie plików aplikacji podnieś numer w VERSION. */
-const VERSION = "kronika-1.0.3";
+const VERSION = "kronika-1.0.4";
 const FB = "https://www.gstatic.com/firebasejs/10.12.2/";
 const CORE = [
   "./", "./index.html", "./style.css", "./app.js", "./firebase-config.js", "./manifest.webmanifest", "./postacie.json",

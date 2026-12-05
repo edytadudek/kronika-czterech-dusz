@@ -2,12 +2,16 @@
 "use strict";
 
 /* ---------- Stałe ---------- */
-const APP_VERSION = "1.0.3";
+const APP_VERSION = "1.0.4";
 const SOULS = {
   boss:     { label: "Boss",             hint: "pokonany boss z duszą", bonus: false },
   greed:    { label: "Dusza Chciwości",  hint: "25¢",                   bonus: true },
   gluttony: { label: "Dusza Obżarstwa",  hint: "10 kart Łupu",          bonus: true },
-  guppy:    { label: "Dusza Guppy'ego",  hint: "2 przedmioty Guppy'ego", bonus: true },
+  guppy:    { label: "Dusza Gupika",  hint: "2 przedmioty Gupika", bonus: true },
+  frajera:    { label: "Dusza frajera",  hint: "Jeśli masz 3 dusze oddaj graczowi z najmniejszą ilością dusz", bonus: true },
+  zabity:    { label: "Dusza zabita",  hint: "6 zabitych potworów", bonus: true },
+  skarby:    { label: "Dusza Skarbu",  hint: "6 otrzymanych skarbów", bonus: true },
+  Darmoszka:    { label: "FREE Dusza",  hint: "za darmoszkę z łupów", bonus: true },
   other:    { label: "Inna dusza",       hint: "inna karta duszy",      bonus: true },
 };
 const WIN_SOULS = 4;
