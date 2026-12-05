@@ -2,7 +2,7 @@
 "use strict";
 
 /* ---------- Stałe ---------- */
-const APP_VERSION = "1.0.0";
+const APP_VERSION = "1.0.2";
 const SOULS = {
   boss:     { label: "Boss",             hint: "pokonany boss z duszą", bonus: false },
   greed:    { label: "Dusza Chciwości",  hint: "25¢",                   bonus: true },
@@ -479,8 +479,8 @@ function viewStats() {
 function viewChars() {
   if (state.demo) return emptyCard("Postacie są tylko w waszych danych", "Wróć do waszych danych, żeby przeglądać i edytować postacie.", `<button class="btn gold" data-act="demo-off">Wróć do naszych danych</button>`);
   if (!state.loaded.characters) return `<div class="loading">Tasujemy karty postaci…</div>`;
-  const head = `<div class="section-head"><h2>Postacie</h2><button class="btn red" data-act="add-char">Dodaj postać</button></div>`;
-  if (!state.characters.length) return head + emptyCard("Brak postaci w kronice", "Dodajcie postacie, którymi gracie. Pojawią się w losowaniu i w statystykach.", `<button class="btn red" data-act="add-char">Dodaj postać</button>`);
+  const head = `<div class="section-head"><h2>Postacie</h2><div class="row"><button class="btn small ghost" data-act="load-default-chars">Uzupełnij z listy</button><button class="btn red" data-act="add-char">Dodaj postać</button></div></div>`;
+  if (!state.characters.length) return head + emptyCard("Brak postaci w kronice", "Wczytaj gotową listę 30 postaci z podstawki i Requiem albo dodaj własne. Pojawią się w losowaniu i w statystykach.", `<button class="btn red" data-act="load-default-chars">Wczytaj 30 postaci</button><button class="btn" data-act="add-char">Dodaj własną postać</button>`);
   const played = {}, wins = {};
   state.games.forEach(g => (g.seats || []).forEach(s => { if (!s.character) return; played[s.character] = (played[s.character] || 0) + 1; if (s.playerId === g.winnerId) wins[s.character] = (wins[s.character] || 0) + 1; }));
   const q = (state.charQuery || "").trim().toLowerCase();
@@ -734,15 +734,25 @@ async function importBackup(file) {
   const players = Array.isArray(json.players) ? json.players : [], games = Array.isArray(json.games) ? json.games : [], chars = Array.isArray(json.characters) ? json.characters : [];
   if (!players.length && !games.length && !chars.length) { toast("Plik nie zawiera graczy, postaci ani partii."); return; }
   const okId = (id) => typeof id === "string" && /^[A-Za-z0-9_-]{1,80}$/.test(id);
-  let n = 0;
-  for (const p of players) if (okId(p.id) && p.name) { await save("players/" + p.id, { name: String(p.name).slice(0, 24), color: safeColor(p.color), avatar: safeImg(p.avatar), createdAt: Number(p.createdAt) || Date.now() }); n++; }
-  for (const c of chars) if (okId(c.id) && c.name) { await save("characters/" + c.id, { name: String(c.name), item: String(c.item || ""), set: String(c.set || "Inne"), desc: String(c.desc || ""), needsItem: !!c.needsItem, active: c.active !== false, order: Number(c.order) || 999 }); n++; }
+  let np = 0, nc = 0, n = 0;
+  for (const p of players) if (okId(p.id) && p.name) { await save("players/" + p.id, { name: String(p.name).slice(0, 24), color: safeColor(p.color), avatar: safeImg(p.avatar), createdAt: Number(p.createdAt) || Date.now() }); np++; }
+  for (const c of chars) if (okId(c.id) && c.name) { await save("characters/" + c.id, charDoc(c)); nc++; }
   for (const g of games) if (okId(g.id) && Array.isArray(g.seats)) {
     await save("games/" + g.id, { date: String(g.date || ""), durationSec: Number(g.durationSec) || 0, winnerId: String(g.winnerId || ""), notes: String(g.notes || ""), createdAt: Number(g.createdAt) || Date.now(),
       seats: g.seats.map(s => ({ playerId: String(s.playerId || ""), character: String(s.character || ""), item: String(s.item || ""), souls: (s.souls || []).filter(x => SOULS[x.type]).map(x => ({ type: x.type })) })) });
     n++;
   }
-  toast(`Wczytano ${n} ${pl(n, "pozycję", "pozycje", "pozycji")} z kopii.`);
+  toast(`Wczytano: ${np} ${pl(np, "gracza", "graczy", "graczy")}, ${nc} ${pl(nc, "postać", "postacie", "postaci")}, ${n} ${pl(n, "partię", "partie", "partii")}.`);
+}
+
+const charDoc = (c) => ({ name: String(c.name), item: String(c.item || ""), set: String(c.set || "Inne"), desc: String(c.desc || ""), needsItem: !!c.needsItem, active: c.active !== false, order: Number(c.order) || 999 });
+async function loadDefaultChars() {
+  let list;
+  try { list = await (await fetch("postacie.json")).json(); } catch { toast("Nie mogę wczytać listy postaci. Sprawdź internet i spróbuj ponownie."); return; }
+  const ids = new Set(state.characters.map(c => c.id)), names = new Set(state.characters.map(c => (c.name || "").toLowerCase()));
+  let n = 0;
+  for (const c of list) if (c && c.id && c.name && !ids.has(c.id) && !names.has(c.name.toLowerCase())) { await save("characters/" + c.id, charDoc(c)); n++; }
+  toast(n ? `Dodano ${n} ${pl(n, "postać", "postacie", "postaci")} z listy.` : "Wszystkie postacie z listy już są w kronice.");
 }
 
 /* ===== Dołączanie i ustawienia ===== */
@@ -890,6 +900,7 @@ document.addEventListener("click", async (e) => {
     case "export-json": exportFile("json"); break;
 
     case "add-char": charModal(null); break;
+    case "load-default-chars": loadDefaultChars(); break;
     case "edit-char": { const c = state.characters.find(x => x.id === el.dataset.id); if (c) charModal(c); break; }
     case "c-del": modal.confirmDel = true; drawModal(); break;
     case "c-del-yes": if (await remove("characters/" + modal.draft.id, "Postać usunięta. Zapisane partie zostają bez zmian.")) closeModal(); break;

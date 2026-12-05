@@ -1,0 +1,302 @@
+[
+ {
+  "id": "isaac",
+  "name": "Isaac",
+  "item": "Kość K6 (The D6)",
+  "set": "Podstawka",
+  "order": 1,
+  "needsItem": false,
+  "active": true,
+  "desc": "Wybierasz rzut kością, a jego właściciel rzuca ponownie. Na koniec twojej tury przedmiot się ładuje."
+ },
+ {
+  "id": "maggy",
+  "name": "Maggy",
+  "item": "Smaczne Serce (Yum Heart)",
+  "set": "Podstawka",
+  "order": 2,
+  "needsItem": false,
+  "active": true,
+  "desc": "Wybierasz gracza lub potwora i zapobiegasz następnym obrażeniom, jakie otrzymałby w tej turze. Na koniec tury przedmiot się ładuje."
+ },
+ {
+  "id": "kain",
+  "name": "Kain",
+  "item": "Zwinne Palce (Sleight of Hand)",
+  "set": "Podstawka",
+  "order": 3,
+  "needsItem": false,
+  "active": true,
+  "desc": "Patrzysz na górne 5 kart wybranej talii i odkładasz je w dowolnej kolejności."
+ },
+ {
+  "id": "judasz",
+  "name": "Judasz",
+  "item": "Księga Beliala (Book of Belial)",
+  "set": "Podstawka",
+  "order": 4,
+  "needsItem": false,
+  "active": true,
+  "desc": "Dodajesz lub odejmujesz 1 od rzutu. Na koniec twojej tury przedmiot się ładuje."
+ },
+ {
+  "id": "samson",
+  "name": "Samson",
+  "item": "Żądza Krwi (Blood Lust)",
+  "set": "Podstawka",
+  "order": 5,
+  "needsItem": false,
+  "active": true,
+  "desc": "Wybrany gracz lub potwór dostaje +1 do końca tury. Na koniec twojej tury przedmiot się ładuje."
+ },
+ {
+  "id": "ewa",
+  "name": "Ewa",
+  "item": "Klątwa (The Curse)",
+  "set": "Podstawka",
+  "order": 6,
+  "needsItem": false,
+  "active": true,
+  "desc": "Na początku tury odkładasz górną kartę wybranej talii do odrzuconych. Możesz też położyć górną kartę stosu odrzuconych z powrotem na wierzch talii."
+ },
+ {
+  "id": "lilith",
+  "name": "Lilith",
+  "item": "Inkub (Incubus)",
+  "set": "Podstawka",
+  "order": 7,
+  "needsItem": false,
+  "active": true,
+  "desc": "Oglądasz rękę gracza i wymieniasz swoją kartę na jedną z jego albo dobierasz 1 kartę Łupu i kładziesz kartę z ręki na wierzch talii Łupu."
+ },
+ {
+  "id": "niebieskie-dziecko",
+  "name": "Niebieskie Dziecko",
+  "item": "Wiecznie Samotny (Forever Alone)",
+  "set": "Podstawka",
+  "order": 8,
+  "needsItem": false,
+  "active": true,
+  "desc": "Kradniesz 1¢, podglądasz górną kartę talii albo odrzucasz kartę Łupu i dobierasz 1. Ładuje się, gdy otrzymasz obrażenia."
+ },
+ {
+  "id": "lazarz",
+  "name": "Łazarz",
+  "item": "Łachmany Łazarza (Lazarus' Rags)",
+  "set": "Podstawka",
+  "order": 9,
+  "needsItem": false,
+  "active": true,
+  "desc": "Za każdym razem, gdy giniesz, po zapłaceniu kar zyskujesz +1 skarb."
+ },
+ {
+  "id": "eden",
+  "name": "Eden",
+  "item": "wybiera 1 z 3 górnych skarbów",
+  "set": "Podstawka",
+  "order": 10,
+  "needsItem": true,
+  "active": true,
+  "desc": "Na początku gry patrzysz na 3 górne karty skarbów i wybierasz jedną. Staje się przedmiotem startowym z cechą wieczny."
+ },
+ {
+  "id": "zapomniany",
+  "name": "Zapomniany",
+  "item": "Gnat (The Bone)",
+  "set": "Podstawka",
+  "order": 11,
+  "needsItem": false,
+  "active": true,
+  "desc": "Każda aktywacja dodaje znacznik. 1 znacznik: +1 do rzutu. 2: 1 obrażenie. 5: przedmiot staje się duszą i traci zdolności."
+ },
+ {
+  "id": "betania",
+  "name": "Betania",
+  "item": "Księga Cnót (Book of Virtues)",
+  "set": "Requiem",
+  "order": 1,
+  "needsItem": false,
+  "active": true,
+  "desc": "Gdy zadajesz obrażenia w walce, przy rzucie 5–6 zadajesz dodatkowe 1 obrażenie. Gdy zabijesz potwora, ty i wybrany gracz dobieracie po 1 karcie Łupu."
+ },
+ {
+  "id": "jakub-i-ezaw",
+  "name": "Jakub i Ezaw",
+  "item": "Rywalizacja Rodzeństwa (Sibling Rivalry)",
+  "set": "Requiem",
+  "order": 2,
+  "needsItem": false,
+  "active": true,
+  "desc": "Wybrany nieaktywny gracz rzuca do ataku po każdym rzucie aktywnego. Jeśli potwór zginie, on też dostaje nagrody."
+ },
+ {
+  "id": "zlamany",
+  "name": "Złamany",
+  "item": "Kość Cofająca (Spindown Dice)",
+  "set": "Requiem",
+  "order": 3,
+  "needsItem": false,
+  "active": true,
+  "desc": "Niszczysz przedmiot (od 2023 tylko bez cechy wieczny). Jego właściciel może ukraść przedmiot ze sklepu. Na koniec tury przy 4–6 przedmiot się ładuje."
+ },
+ {
+  "id": "zbieracz",
+  "name": "Zbieracz",
+  "item": "Torba Rzemieślnika (Bag of Crafting)",
+  "set": "Requiem",
+  "order": 4,
+  "needsItem": false,
+  "active": true,
+  "desc": "Odrzucasz kartę Łupu i kładziesz znacznik. Za 4 znaczniki zyskujesz +1 skarb."
+ },
+ {
+  "id": "dezerter",
+  "name": "Dezerter",
+  "item": "Anima Sola / Zjawa (karta dwustronna)",
+  "set": "Requiem",
+  "order": 5,
+  "needsItem": false,
+  "active": true,
+  "desc": "Strona 1: odwracasz kartę i dobierasz 1 kartę Łupu. Strona 2: przedmiot można zaatakować; gdy padnie, atakujący dostaje nagrodę, a ty dobierasz 2 karty Łupu."
+ },
+ {
+  "id": "pusty",
+  "name": "Pusty",
+  "item": "Otchłań (Abyss)",
+  "set": "Requiem",
+  "order": 6,
+  "needsItem": false,
+  "active": true,
+  "desc": "Niszczysz swój przedmiot i kładziesz znacznik. Za każde 2 znaczniki masz +1."
+ },
+ {
+  "id": "skapiec",
+  "name": "Skąpiec",
+  "item": "Targ Strażnika (Keeper's Bargain)",
+  "set": "Requiem",
+  "order": 7,
+  "needsItem": false,
+  "active": true,
+  "desc": "Każdy inny gracz może zyskać 1¢, a ty 1¢ plus 1¢ za każdego, kto to zrobił. Przedmioty ze sklepu kupujesz za 3¢ taniej."
+ },
+ {
+  "id": "pograzony-w-mroku",
+  "name": "Pogrążony w Mroku",
+  "item": "Krwioplucie (Hemoptysis)",
+  "set": "Requiem",
+  "order": 8,
+  "needsItem": false,
+  "active": true,
+  "desc": "Kładziesz znacznik. 1 znacznik: statystyka potwora staje się 1. 2 znaczniki: 1 obrażenie maksymalnie 2 celom."
+ },
+ {
+  "id": "zlowrogi",
+  "name": "Złowrogi",
+  "item": "Więź Dusz (Soulbond)",
+  "set": "Requiem",
+  "order": 9,
+  "needsItem": false,
+  "active": true,
+  "desc": "Gdy giniesz, wybrany gracz też ginie. Przy karze za śmierć nie tracisz ¢ ani kart Łupu."
+ },
+ {
+  "id": "kaprysny",
+  "name": "Kapryśny",
+  "item": "Błąd (Glitch)",
+  "set": "Requiem",
+  "order": 10,
+  "needsItem": true,
+  "active": true,
+  "desc": "Na początku i na koniec tury wybierasz przedmiot ze sklepu, a Błąd dostaje jego zdolności."
+ },
+ {
+  "id": "zagadka",
+  "name": "Zagadka",
+  "item": "Odwrócenie (Flip)",
+  "set": "Requiem",
+  "order": 11,
+  "needsItem": false,
+  "active": true,
+  "desc": "Gdy giniesz, po karach odwracasz kartę postaci i ją ładujesz. Odrzucasz rękę i dobierasz 3 karty Łupu."
+ },
+ {
+  "id": "splamiony",
+  "name": "Splamiony",
+  "item": "IBS",
+  "set": "Requiem",
+  "order": 12,
+  "needsItem": false,
+  "active": true,
+  "desc": "Za 1 odrzuconą kartę Łupu anulujesz swój atak albo zyskujesz 3¢. Za 2 karty anulujesz zagrywaną zdolność przedmiotu lub karty Łupu."
+ },
+ {
+  "id": "nierzadnica",
+  "name": "Nierządnica",
+  "item": "Gello",
+  "set": "Requiem",
+  "order": 13,
+  "needsItem": false,
+  "active": true,
+  "desc": "Leczysz atakowanego potwora do pełna i zadajesz innemu potworowi tyle obrażeń, ile wyleczyłeś. Poza swoją turą anulujesz atak, a aktywny gracz atakuje dodatkowo."
+ },
+ {
+  "id": "dzikus",
+  "name": "Dzikus",
+  "item": "Szał Bojowy (Beserk)",
+  "set": "Requiem",
+  "order": 14,
+  "needsItem": false,
+  "active": true,
+  "desc": "Możesz zaatakować dodatkowy raz w swojej turze. Za każdego zabitego potwora +1 do końca tury."
+ },
+ {
+  "id": "oszust",
+  "name": "Oszust",
+  "item": "Ostrze Rytualne (Ceremonial Blade)",
+  "set": "Requiem",
+  "order": 15,
+  "needsItem": false,
+  "active": true,
+  "desc": "Możesz zagrać dodatkową kartę Łupu, a na koniec tury dobierasz 1 i odrzucasz 1. Za zabitego potwora dobierasz 1 kartę Łupu."
+ },
+ {
+  "id": "nieustraszony",
+  "name": "Nieustraszony",
+  "item": "Nadkrzepliwość (Hypercoagulation)",
+  "set": "Requiem",
+  "order": 16,
+  "needsItem": false,
+  "active": true,
+  "desc": "Na początku tury kładziesz znacznik, +1 za każdy. Na koniec tury przy 3+ znacznikach usuwasz je i dobierasz 3 karty Łupu."
+ },
+ {
+  "id": "spetany",
+  "name": "Spętany",
+  "item": "Martwy Ciężar (Dead Weight)",
+  "set": "Requiem",
+  "order": 17,
+  "needsItem": false,
+  "active": true,
+  "desc": "Nie otrzymujesz obrażeń w walce przy rzucie ataku 1. Możesz anulować wyzwalaną zdolność potwora lub przedmiotu bez cechy wieczny."
+ },
+ {
+  "id": "zsiadly",
+  "name": "Zsiadły",
+  "item": "Sumptorium",
+  "set": "Requiem",
+  "order": 18,
+  "needsItem": false,
+  "active": true,
+  "desc": "Gdy otrzymasz obrażenia, kładziesz znacznik. Za 2 znaczniki potwór dostaje −1 do końca tury."
+ },
+ {
+  "id": "fanatyk",
+  "name": "Fanatyk",
+  "item": "Lemegeton",
+  "set": "Requiem",
+  "order": 19,
+  "needsItem": false,
+  "active": true,
+  "desc": "Zyskujesz +1 skarb. Gdy tura się skończy, niszczysz kontrolowany przedmiot (od 2023 tylko bez cechy wieczny)."
+ }
+]
